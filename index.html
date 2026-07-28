@@ -3,46 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>個人數位學習護照 - 信實集團</title>
+    <title>個人數位學習護照 2.0 - 信實集團</title>
     <style>
-        :root { --primary: #0056b3; --success: #28a745; --bg: #f0f2f5; }
+        :root { --primary: #0056b3; --success: #28a745; --warning: #ffc107; --danger: #dc3545; --bg: #f0f2f5; }
         body { font-family: 'PingFang TC', 'Heiti TC', sans-serif; background-color: var(--bg); color: #333; margin: 0; padding: 20px; display: flex; justify-content: center; }
         .container { max-width: 800px; width: 100%; }
         
-        /* 卡片共用樣式 */
+        /* 卡片與排版 */
         .card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 20px; }
-        h2, h3 { color: var(--primary); margin-top: 0; text-align: center; }
+        h2, h3, h4 { color: var(--primary); margin-top: 0; }
+        h2 { text-align: center; }
         
-        /* 表單元素 */
+        /* 表單與按鈕 */
         .form-group { margin-bottom: 15px; }
         label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
-        input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; box-sizing: border-box; text-transform: uppercase; }
+        input[type="text"] { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; box-sizing: border-box; }
+        select { width: 100%; padding: 10px; border-radius: 8px; font-size: 16px; margin-bottom: 10px;}
         button { width: 100%; padding: 15px; border-radius: 8px; border: none; font-size: 18px; font-weight: bold; cursor: pointer; color: white; background-color: var(--primary); transition: 0.3s; }
         button:hover { opacity: 0.9; }
         button:disabled { background-color: #6c757d; cursor: not-allowed; }
         
-        /* 課程列表樣式 */
-        .course-item { border: 1px solid #eee; border-left: 5px solid var(--primary); padding: 15px; border-radius: 8px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; background: #fafafa; }
-        .course-info h4 { margin: 0 0 5px 0; color: #333; font-size: 18px; }
-        .course-info p { margin: 0; color: #666; font-size: 14px; }
-        .btn-start { background-color: #ffc107; color: #333; width: auto; padding: 10px 20px; font-size: 14px; }
-        .btn-completed { background-color: var(--success); cursor: default; width: auto; padding: 10px 20px; font-size: 14px; }
+        /* 證照與進度條 */
+        .license-alert { padding: 10px; border-radius: 8px; margin-bottom: 10px; font-weight: bold; }
+        .alert-green { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .alert-yellow { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+        .alert-red { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .progress-container { width: 100%; background-color: #e9ecef; border-radius: 8px; margin-top: 10px; overflow: hidden; }
+        .progress-bar { height: 20px; background-color: var(--success); width: 0%; transition: width 0.5s; text-align: center; color: white; font-size: 12px; line-height: 20px;}
         
-        /* 影片播放區 */
-        #video-section { display: none; margin-top: 20px; }
+        /* 課程列表 */
+        .course-item { border: 1px solid #eee; border-left: 5px solid var(--primary); padding: 15px; border-radius: 8px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; background: #fafafa; }
+        .btn-start { background-color: var(--warning); color: #333; width: auto; padding: 10px 20px; font-size: 14px; }
+        .btn-completed { background-color: var(--success); color: white; width: auto; padding: 10px 20px; font-size: 14px; }
+        
+        /* 影片與闖關區 */
         .video-container { position: relative; padding-bottom: 56.25%; height: 0; border-radius: 10px; overflow: hidden; margin-bottom: 15px; }
         .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+        .quiz-section { background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #dee2e6; }
         
-        /* 隱藏區塊用 */
+        /* 畫布簽名區 */
+        #signature-pad { border: 2px dashed #ccc; border-radius: 8px; background: #fff; cursor: crosshair; width: 100%; touch-action: none; }
         .hidden { display: none !important; }
-        #message { text-align: center; font-weight: bold; margin-top: 15px; }
     </style>
 </head>
 <body>
     <div class="container">
-        <!-- ================= 區塊 1：登入畫面 ================= -->
+        <!-- 區塊 1：登入 -->
         <div id="login-section" class="card">
-            <h2>個人數位學習護照</h2>
+            <h2>個人數位學習護照 2.0</h2>
             <div class="form-group">
                 <label>👤 員工姓名</label>
                 <input type="text" id="login-name" placeholder="例如：信實公用">
@@ -55,58 +63,155 @@
             <p id="login-msg" style="color: red; text-align: center;"></p>
         </div>
 
-        <!-- ================= 區塊 2：學習儀表板 ================= -->
+        <!-- 區塊 2：儀表板 -->
         <div id="dashboard-section" class="hidden">
-            <div class="card" style="display: flex; justify-content: space-between; align-items: center; padding: 20px;">
+            <div class="card" style="display: flex; justify-content: space-between; align-items: center; padding: 15px 20px;">
                 <div>
-                    <h3 style="margin: 0;" id="user-greeting">歡迎，載入中...</h3>
+                    <h3 style="margin: 0;" id="user-greeting">歡迎</h3>
                     <p style="margin: 5px 0 0 0; color: #666;" id="user-dept"></p>
                 </div>
-                <button onclick="logout()" style="width: auto; padding: 8px 15px; background: #dc3545; font-size: 14px;">登出</button>
+                <button onclick="logout()" style="width: auto; padding: 8px 15px; background: #6c757d; font-size: 14px;">登出</button>
+            </div>
+
+            <!-- 證照狀態區 -->
+            <div class="card" id="license-section">
+                <h3>⚠️ 證照效期狀態</h3>
+                <div id="license-list"></div>
             </div>
 
             <div class="card">
                 <h3>📚 必修課程清單</h3>
-                <div id="course-list">
-                    <!-- 課程會透過 JS 動態產生在這裡 -->
+                <p style="margin:0; font-size:14px; color:#555;">年度訓練進度：<span id="progress-text">0/0</span></p>
+                <div class="progress-container">
+                    <div id="progress-bar" class="progress-bar">0%</div>
                 </div>
+                <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+                <div id="course-list"></div>
             </div>
 
-            <!-- 影片播放區塊 (點擊上課後才會顯示) -->
-            <div id="video-section" class="card">
-                <h3 id="current-course-title">課程播放中</h3>
+            <!-- 闖關與播放區 -->
+            <div id="action-section" class="card hidden">
+                <h3 id="current-course-title">🎬 正在播放...</h3>
+                
+                <!-- 影片 -->
                 <div class="video-container">
                     <iframe id="video-frame" src="" allowfullscreen></iframe>
                 </div>
-                <button id="completeBtn" class="btn-completed" style="width: 100%;" onclick="submitCourse()">✅ 我已觀看完畢並紀錄時數</button>
-                <p id="video-msg" style="text-align: center; color: var(--success); font-weight: bold;"></p>
+
+                <!-- 測驗 -->
+                <div class="quiz-section">
+                    <h4>📝 課後隨堂測驗</h4>
+                    <p>Q1: 發生職業災害或危險狀況時，第一時間應如何處置？</p>
+                    <select id="quiz-q1">
+                        <option value="">請選擇答案...</option>
+                        <option value="wrong">當作沒看到，繼續工作</option>
+                        <option value="correct">立即停止作業，退避至安全處並通報主管</option>
+                    </select>
+                </div>
+
+                <!-- 問卷 -->
+                <div class="quiz-section">
+                    <h4>⭐ 課程滿意度問卷</h4>
+                    <p>請問您對本課程內容與實用度的綜合評價？</p>
+                    <select id="survey-q1">
+                        <option value="5">★★★★★ 非常滿意 (5分)</option>
+                        <option value="4">★★★★☆ 滿意 (4分)</option>
+                        <option value="3">★★★☆☆ 普通 (3分)</option>
+                        <option value="2">★★☆☆☆ 待改進 (2分)</option>
+                    </select>
+                </div>
+
+                <!-- 簽名板 -->
+                <div class="quiz-section">
+                    <h4>✍️ 學員手寫簽名</h4>
+                    <p style="font-size: 14px; color: #666;">請在下方空白處親筆簽名，以示完成訓練：</p>
+                    <canvas id="signature-pad" height="150"></canvas>
+                    <button onclick="clearSignature()" style="background: #6c757d; padding: 8px; margin-top: 5px; font-size: 14px;">🧹 清除重簽</button>
+                </div>
+
+                <button id="completeBtn" class="btn-completed" style="width: 100%; margin-top: 15px;" onclick="submitCourse()">🚀 送出成績與數位簽名</button>
+                <p id="video-msg" style="text-align: center; font-weight: bold; margin-top:10px;"></p>
             </div>
         </div>
     </div>
 
-    <!-- ================= JavaScript 邏輯 ================= -->
     <script>
-        // ★★★ 你的 GAS 網址已經幫你寫好在這裡了，不用再動它囉！ ★★★
+        // ★★★ 請務必確認這裡是您最新部署的 GAS 網址 ★★★
         const scriptURL = "https://script.google.com/macros/s/AKfycbzbaWUo9bPzlB9P25sVG9EoYkB7urIAROkcOXkPY_wDgOtMuPOrN0qPIq5mBqrosQYI/exec";
 
-        // 全域變數用來記錄當前登入者與正在上的課
         let currentUser = {};
-        let currentCourseId = "";
+        let currentCourse = {};
+        let isReviewMode = false;
 
-        // --- 登入功能 ---
+        // --- 畫布簽名設定 ---
+        const canvas = document.getElementById('signature-pad');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+
+        // 調整畫布內部解析度以符合顯示大小
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        
+        function getCoordinates(e) {
+            const rect = canvas.getBoundingClientRect();
+            if (e.touches && e.touches.length > 0) {
+                return { x: e.touches[0].clientX - rect.left, y: e.touches[0].clientY - rect.top };
+            }
+            return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+        }
+
+        function startDrawing(e) {
+            e.preventDefault();
+            isDrawing = true;
+            const pos = getCoordinates(e);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            e.preventDefault();
+            const pos = getCoordinates(e);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+        }
+
+        function stopDrawing() { isDrawing = false; }
+
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('mouseout', stopDrawing);
+        canvas.addEventListener('touchstart', startDrawing, {passive: false});
+        canvas.addEventListener('touchmove', draw, {passive: false});
+        canvas.addEventListener('touchend', stopDrawing);
+
+        function clearSignature() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function isCanvasBlank() {
+            const blank = document.createElement('canvas');
+            blank.width = canvas.width;
+            blank.height = canvas.height;
+            return canvas.toDataURL() === blank.toDataURL();
+        }
+
+        // --- 登入與資料渲染 ---
         function login() {
             const name = document.getElementById("login-name").value.trim();
             const idNumber = document.getElementById("login-id").value.trim().toUpperCase();
             const loginBtn = document.getElementById("loginBtn");
             const loginMsg = document.getElementById("login-msg");
 
-            if (!name || !idNumber) {
-                loginMsg.innerText = "請輸入姓名與身分證字號"; return;
-            }
+            if (!name || !idNumber) { loginMsg.innerText = "請輸入完整資訊"; return; }
 
-            loginBtn.innerText = "查詢中，請稍候...";
-            loginBtn.disabled = true;
-            loginMsg.innerText = "";
+            loginBtn.innerText = "查詢中..."; loginBtn.disabled = true; loginMsg.innerText = "";
 
             const formData = new URLSearchParams();
             formData.append("action", "login");
@@ -116,118 +221,140 @@
             fetch(scriptURL, { method: "POST", body: formData })
                 .then(res => res.json())
                 .then(data => {
-                    loginBtn.innerText = "🔍 開始查詢";
-                    loginBtn.disabled = false;
-                    
+                    loginBtn.innerText = "🔍 開始查詢"; loginBtn.disabled = false;
                     if (data.status === "error") {
                         loginMsg.innerText = data.message;
                     } else {
-                        // 登入成功，儲存資訊並切換畫面
-                        currentUser = { name: name, idNumber: idNumber };
-                        document.getElementById("user-greeting").innerText = `歡迎，${data.user.name}`;
-                        document.getElementById("user-dept").innerText = `部門：${data.user.dept}`;
+                        currentUser = data.user;
+                        document.getElementById("user-greeting").innerText = `歡迎，${currentUser.name}`;
+                        document.getElementById("user-dept").innerText = `部門：${currentUser.dept}`;
                         
+                        renderLicenses(data.licenses);
                         renderCourses(data.courses, data.completed);
+                        resizeCanvas(); // 初始化畫布大小
                         
                         document.getElementById("login-section").classList.add("hidden");
                         document.getElementById("dashboard-section").classList.remove("hidden");
                     }
-                })
-                .catch(err => {
-                    loginMsg.innerText = "連線失敗，請檢查網路或網址設定。";
-                    loginBtn.innerText = "🔍 開始查詢";
-                    loginBtn.disabled = false;
+                }).catch(() => {
+                    loginMsg.innerText = "連線失敗，請檢查網路。"; loginBtn.innerText = "🔍 開始查詢"; loginBtn.disabled = false;
                 });
         }
 
-        // --- 渲染課程列表 ---
-        function renderCourses(courses, completedList) {
-            const listDiv = document.getElementById("course-list");
-            listDiv.innerHTML = ""; // 清空舊資料
-
-            if (courses.length === 0) {
-                listDiv.innerHTML = "<p style='text-align:center;'>目前沒有需要上的課程。</p>";
-                return;
+        function renderLicenses(licenses) {
+            const list = document.getElementById("license-list");
+            list.innerHTML = "";
+            if (!licenses || licenses.length === 0) {
+                list.innerHTML = "<p style='color:#666; font-size:14px;'>目前無證照紀錄。</p>"; return;
             }
-
-            courses.forEach(course => {
-                const isCompleted = completedList.includes(course.id);
-                const item = document.createElement("div");
-                item.className = "course-item";
+            licenses.forEach(lic => {
+                let statusClass = "alert-green";
+                let statusText = `正常 (到期日: ${lic.expiry})`;
+                if (lic.daysLeft < 0) { statusClass = "alert-red"; statusText = `🔴 已逾期 ${Math.abs(lic.daysLeft)} 天！`; }
+                else if (lic.daysLeft <= 90) { statusClass = "alert-yellow"; statusText = `🟡 即將到期 (剩餘 ${lic.daysLeft} 天)`; }
                 
-                // 根據是否完課，決定按鈕長相
-                let buttonHtml = "";
-                if (isCompleted) {
-                    buttonHtml = `<button class="btn-completed" disabled>✅ 已完課</button>`;
-                } else {
-                    // 點擊開始上課時，把課程編號、名稱跟影片網址傳給 openVideo 函數
-                    buttonHtml = `<button class="btn-start" onclick="openVideo('${course.id}', '${course.name}', '${course.url}')">▶ 開始上課</button>`;
-                }
-
-                item.innerHTML = `
-                    <div class="course-info">
-                        <h4>${course.name}</h4>
-                        <p>年度：${course.year} | 類別：${course.type} | 時數：${course.hours} 小時</p>
-                    </div>
-                    <div>${buttonHtml}</div>
-                `;
-                listDiv.appendChild(item);
+                list.innerHTML += `<div class="license-alert ${statusClass}">${lic.name} - ${statusText}</div>`;
             });
         }
 
-        // --- 打開影片播放區 ---
-        function openVideo(id, title, url) {
-            currentCourseId = id;
-            document.getElementById("current-course-title").innerText = `正在播放：${title}`;
-            document.getElementById("video-frame").src = url;
-            document.getElementById("video-section").style.display = "block";
-            document.getElementById("video-msg").innerText = "";
-            document.getElementById("completeBtn").disabled = false;
-            document.getElementById("completeBtn").innerText = "✅ 我已觀看完畢並紀錄時數";
-            
-            // 畫面自動滾動到影片區
-            document.getElementById("video-section").scrollIntoView({ behavior: 'smooth' });
+        function renderCourses(courses, completed) {
+            const list = document.getElementById("course-list");
+            list.innerHTML = "";
+            let completedCount = 0;
+
+            courses.forEach(course => {
+                const isComp = completed.includes(course.name); // 用名稱比對
+                if (isComp) completedCount++;
+                
+                let btnHtml = isComp 
+                    ? `<button class="btn-completed" onclick='openAction(${JSON.stringify(course)}, true)'>✅ 複習</button>`
+                    : `<button class="btn-start" onclick='openAction(${JSON.stringify(course)}, false)'>▶ 上課</button>`;
+
+                list.innerHTML += `
+                    <div class="course-item">
+                        <div>
+                            <h4>${course.name}</h4>
+                            <p style="margin:0; font-size:12px; color:#666;">時數: ${course.hours} 小時 | 類別: ${course.type}</p>
+                        </div>
+                        <div>${btnHtml}</div>
+                    </div>`;
+            });
+
+            // 更新進度條
+            const total = courses.length;
+            const percent = total === 0 ? 0 : Math.round((completedCount / total) * 100);
+            document.getElementById("progress-text").innerText = `${completedCount} / ${total}`;
+            document.getElementById("progress-bar").style.width = `${percent}%`;
+            document.getElementById("progress-bar").innerText = `${percent}%`;
         }
 
-        // --- 送出完課紀錄 ---
-        function submitCourse() {
+        // --- 展開行動區 (影片+測驗+簽名) ---
+        function openAction(courseObj, isReview) {
+            currentCourse = courseObj;
+            isReviewMode = isReview;
+            
+            document.getElementById("current-course-title").innerText = `🎬 ${courseObj.name}`;
+            document.getElementById("video-frame").src = courseObj.url;
+            document.getElementById("action-section").classList.remove("hidden");
+            
             const btn = document.getElementById("completeBtn");
             const msg = document.getElementById("video-msg");
+            msg.innerText = "";
+            clearSignature();
+            document.getElementById("quiz-q1").value = "";
             
-            btn.disabled = true;
-            btn.innerText = "資料寫入中...";
+            if (isReviewMode) {
+                btn.innerText = "ℹ️ 本課程已完課 (不需重複送出)";
+                btn.disabled = true;
+            } else {
+                btn.innerText = "🚀 送出成績與數位簽名";
+                btn.disabled = false;
+            }
+            
+            document.getElementById("action-section").scrollIntoView({ behavior: 'smooth' });
+            resizeCanvas();
+        }
+
+        // --- 送出資料至 GAS ---
+        function submitCourse() {
+            const quizAns = document.getElementById("quiz-q1").value;
+            if (quizAns !== "correct") { alert("❌ 測驗未通過！請重新確認解答。"); return; }
+            if (isCanvasBlank()) { alert("✍️ 請在下方畫布完成手寫簽名！"); return; }
+
+            const btn = document.getElementById("completeBtn");
+            const msg = document.getElementById("video-msg");
+            btn.disabled = true; btn.innerText = "文件生成中，請稍候約10秒...";
+
+            const surveyScore = document.getElementById("survey-q1").value;
+            const signatureBase64 = canvas.toDataURL("image/png");
 
             const formData = new URLSearchParams();
             formData.append("action", "submit");
-            formData.append("name", currentUser.name);
-            formData.append("idNumber", currentUser.idNumber);
-            formData.append("courseId", currentCourseId);
+            formData.append("user", JSON.stringify(currentUser));
+            formData.append("course", JSON.stringify(currentCourse));
+            formData.append("score", "100");
+            formData.append("survey", surveyScore);
+            formData.append("signature", signatureBase64);
 
             fetch(scriptURL, { method: "POST", body: formData })
                 .then(res => res.json())
                 .then(data => {
-                    btn.innerText = "✅ 紀錄成功！";
-                    msg.innerText = "時數已自動上傳至系統。請點擊上方重新查詢更新列表。";
-                    // 為了讓畫面更新，自動觸發一次重新登入查詢
-                    setTimeout(login, 1500); 
-                })
-                .catch(err => {
-                    msg.innerText = "紀錄失敗，請聯絡管理員。";
-                    msg.style.color = "red";
-                    btn.disabled = false;
-                    btn.innerText = "重試送出紀錄";
+                    if(data.status === "success") {
+                        btn.innerText = "✅ 紀錄成功！PDF已生成";
+                        msg.style.color = "green";
+                        msg.innerText = "簽到表已自動歸檔。系統將為您重新載入資料...";
+                        setTimeout(() => { document.getElementById("action-section").classList.add("hidden"); login(); }, 2500);
+                    } else {
+                        throw new Error(data.message);
+                    }
+                }).catch(err => {
+                    msg.style.color = "red"; msg.innerText = "發生錯誤：" + err;
+                    btn.disabled = false; btn.innerText = "重新送出";
                 });
         }
 
-        // --- 登出功能 ---
         function logout() {
-            currentUser = {};
-            document.getElementById("login-name").value = "";
-            document.getElementById("login-id").value = "";
-            document.getElementById("video-section").style.display = "none";
-            document.getElementById("video-frame").src = "";
-            document.getElementById("dashboard-section").classList.add("hidden");
-            document.getElementById("login-section").classList.remove("hidden");
+            location.reload(); // 最乾淨的登出方式
         }
     </script>
 </body>
